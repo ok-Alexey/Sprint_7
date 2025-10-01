@@ -5,6 +5,10 @@
 # Created by https://www.toptal.com/developers/gitignore/api/windows,visualstudiocode
 # Edit at https://www.toptal.com/developers/gitignore?templates=windows,visualstudiocode
 
+# Игнорировать все папки __pycache__
+__pycache__/
+
+
 ### VisualStudioCode ###
 .vscode/*
 !.vscode/settings.json

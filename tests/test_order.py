@@ -4,8 +4,8 @@ import pytest
 import requests
 from create_method import DataCourierInv
 from endpoints import Endpoints
-
-
+from urls import Urls
+from data import *
 
 class TestOrderCreate:
 
@@ -14,9 +14,9 @@ class TestOrderCreate:
     @pytest.mark.parametrize('color', [{"color": ["BLACK"]}, {"color": ["GREY"]}, {"color": ["BLACK", "GRAY"]}, {"color": [""]}])
     def test_create_order_success(self, color):
         headers = {"Content-type": "application/json"}
-        data = DataCourierInv.data_order
+        data = data.data_order
         data.update(color)
         data = json.dumps(data)
-        response = requests.post(f'https://qa-scooter.praktikum-services.ru{Endpoints.create_order}', headers=headers, data=data)
+        response = requests.post(f'{Urls.scooter_praktikum}{Endpoints.create_order}', headers=headers, data=data)
         assert response.status_code == 201
-        assert "track" in response.text
+        assert response_text_for_create_order_success in response.text

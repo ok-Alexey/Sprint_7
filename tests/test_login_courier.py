@@ -1,5 +1,3 @@
-import sys
-sys.path.append(r'C:\Users\Алексей\Desktop\Sprint_7')
 import pytest
 import allure
 import requests
@@ -10,6 +8,9 @@ import pytest
 import requests
 from create_method import DataCourierInv, NewCourier
 from endpoints import Endpoints
+from urls import Urls
+from data import *
+
 
 
 class TestLoginCourier:
@@ -27,9 +28,9 @@ class TestLoginCourier:
     @pytest.mark.parametrize('courier_data', [DataCourierInv.no_login, DataCourierInv.no_password])
     def test_courier_login_without_data_in_failed(self, courier_data):
         headers = {"Content-type": "application/json"}
-        response = requests.post(f'https://qa-scooter.praktikum-services.ru{Endpoints.login_courier}', headers = headers,  data=courier_data)
+        response = requests.post(f'{Urls.scooter_praktikum}{Endpoints.login_courier}', headers = headers,  data=courier_data)
         assert response.status_code == 400
-        assert "Недостаточно данных для входа" in response.text
+        assert response_text_for_courier_login_without_data_in_failed in response.text
 
     @allure.title('Проверка кода и текста ответа при авторизации курьера с несуществующими данными')
     @allure.description('Отправляем запрос для авторизации курьера с несуществующими данными и проверяем код и текст ответа')
@@ -38,6 +39,6 @@ class TestLoginCourier:
         "login": "no",
         "password": "no"
         }
-        response = requests.post(f'https://qa-scooter.praktikum-services.ru{Endpoints.login_courier}', data=payload)
+        response = requests.post(f'{Urls.scooter_praktikum}{Endpoints.login_courier}', data=payload)
         assert response.status_code == 404
-        assert "Учетная запись не найдена" in response.text
+        assert response_text_for_courier_login_with_non_existent_data in response.text
